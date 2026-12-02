@@ -9,8 +9,6 @@ select * from Inventory;
 
 SELECT current_database(), current_schema(), inet_server_addr(), inet_server_port();
 
-
-
 SELECT
     table_name,
     column_name,
