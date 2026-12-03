@@ -17,6 +17,13 @@ def create_app():
 
     db.init_app(app)
 
+    #Regiser created product model--> Schema --> Service --> routes to the application
+    
+    from app.routes.product_routes import product_bp
+    app.register_blueprint(product_bp)
+
+
+
     return app
 
 
