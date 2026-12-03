@@ -16,9 +16,7 @@ TEST PRODUCT ID FOR THE IPHONE
 http://127.0.0.1:5001/api/products/1854c0d7-d6b5-4349-99f8-6fb665efea76
 
 
-
 TEST: ADD, POST, GET, GET ALL, DELETE, and PUT
-
 
 
 FUTURE FEATURES
@@ -26,4 +24,24 @@ FUTURE FEATURES
 Error Handling and transaction Safety
 Pagination
 Product Search and filtering
+
+CHECK Versions for node js and npm before going for frontend part
+
+node -v 
+npm -v
+
+
+RUNNING EXPO
+
+- cd expo_temp
+- npm run android
+- npm run ios
+- npm run web
+
+
+RUN EXPO
+
+npx expo login
+
+npx expo start
 
