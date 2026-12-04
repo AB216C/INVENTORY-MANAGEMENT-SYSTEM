@@ -1,0 +1,23 @@
+#Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+#Python cache files
+
+__pycache__/
+*.py[cod]
+
+
+#Node.js dependecies
+node_modules/
+**/node_modules/
+
+#IDE and editor files
+
+.vscode/
+.idea/
+
+
+# Operationg system files
+.DS_Store

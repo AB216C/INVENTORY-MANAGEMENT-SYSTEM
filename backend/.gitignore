@@ -1,6 +1,7 @@
 #Environment variables and secrets
-
 .env
+.env.*
+!.env.example
 
 
 #Python Virtual environment
@@ -20,6 +21,9 @@ __pycache__/
 .Coverage
 htmlcov/
 
+#Node.js dependecies
+node_modules/
+**/node_modules/
 
 #IDE and editor files
 
