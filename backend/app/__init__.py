@@ -2,6 +2,7 @@ import os
 
 from flask import Flask
 from dotenv import load_dotenv
+from flask_cors import CORS
 
 from app.extensions import db
 
@@ -12,6 +13,13 @@ load_dotenv()
 def create_app():
     app = Flask(__name__)
 
+    CORS(app, resources={
+        r"/api/*":{"origins":["http://localhost:8081",
+                            "http://localhost:8082",
+                            "http://localhost:8083",
+                            "http://localhost:8084"]}
+    })
+
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
@@ -21,7 +29,6 @@ def create_app():
     
     from app.routes.product_routes import product_bp
     app.register_blueprint(product_bp)
-
 
 
     return app

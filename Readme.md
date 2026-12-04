@@ -31,17 +31,13 @@ node -v
 npm -v
 
 
-RUNNING EXPO
+RUN BACKEND
 
-- cd expo_temp
-- npm run android
-- npm run ios
-- npm run web
+cd backend
+source venv/bin/activate
+./venv/bin/python run.py
 
+RUN FRONTEND_MOBILE
 
-RUN EXPO
-
-npx expo login
-
-npx expo start
-
+cd frontend_mobile
+npx expo start --web
