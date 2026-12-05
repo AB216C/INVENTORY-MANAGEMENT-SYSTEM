@@ -48,3 +48,14 @@ export async function updateProduct(productId:string,product:Partial<Omit<Produc
     else
         return response.json();
     }
+
+
+export async function deleteProduct(productId: String): Promise<void> {
+    const response = await fetch(`${API_URL}${productId}`, {
+        method:'DELETE',
+    });
+
+    if (!response.ok){
+        throw new Error('Failed to delete product');
+    }
+}

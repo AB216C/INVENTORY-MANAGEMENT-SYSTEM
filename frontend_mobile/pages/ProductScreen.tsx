@@ -2,24 +2,27 @@ import {useEffect, useState} from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View,Pressable} from 'react-native';
 import {Product} from '../types/product';
 import {getProducts} from '../services/productService';
-
+import {deleteProduct} from '../services/productService';
 
 interface ProductsScreenProps{
     onGoBack: () => void;
     onEditProduct?:(product:Product)=>void;
     editMode?:boolean;
+    deleteMode?:boolean;
 }
 
 export default function ProductsScreen({
     onGoBack,
     onEditProduct,
-    editMode=false
+    editMode=false,
+    deleteMode=false
 }:ProductsScreenProps)
 {
     const [products, setProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
+    const [deleteMessage, setDeleteMessage] = useState('');
 
     useEffect(()=>{
         async function loadProducts(){
@@ -44,6 +47,26 @@ export default function ProductsScreen({
 
     }, []);
 
+
+    async function handleDeleteProduct(productId:string){
+        try{
+
+            await deleteProduct(productId);
+            setProducts(products.filter(
+                product => product.product_id !== productId
+            ));
+
+            setDeleteMessage('Product deleted successfully');
+
+        }
+
+        catch(error){
+            console.error('Delete product error occured',error);
+            setDeleteMessage('Unable to delete product.');
+
+        }
+    }
+
     if (loading) 
         {
             return <ActivityIndicator size="large"/>;
@@ -58,6 +81,12 @@ export default function ProductsScreen({
     return(
         <View style={styles.container}>
             <Text style={styles.title}>Products</Text>
+            {deleteMessage!==''&&
+            (
+                <Text style={{fontSize:17, fontWeight:'bold', marginBottom:10, color:'#ad8383' }} >
+                    {deleteMessage};
+                </Text>
+            )}
             <Pressable
             style={styles.backButton}
             onPress={onGoBack}>
@@ -108,6 +137,14 @@ export default function ProductsScreen({
                         <Pressable onPress={()=>onEditProduct(item)}>
                             <Text style={styles.detailsButton}>Edit Product</Text>
                         </Pressable>
+                )}
+
+                {deleteMode&&(
+                <Pressable 
+                    onPress={()=>handleDeleteProduct(item.product_id)}
+                >
+                <Text style={styles.deleteButton}>Delete Product</Text>
+                </Pressable>
                 )}
             
             </View>
@@ -167,4 +204,10 @@ const styles = StyleSheet.create({
         marginBottom:8,
     },
 
+        deleteButton:{
+        color:'#9f0e0e',
+        fontWeight:'bold',
+        marginTop:10,
+        marginBottom:8,
+    },
 })

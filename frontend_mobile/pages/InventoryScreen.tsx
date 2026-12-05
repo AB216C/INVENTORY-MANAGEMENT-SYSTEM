@@ -18,6 +18,7 @@ export default function InventoryScreen({onGoHome}:InventoryScreenProps)
     const [showAddProduct, setShowAddProduct] = useState(false);
     const [selectedProduct, setSelectedProduct] = useState<Product |null>(null);
     const [editMode, setEditMode] = useState(false);
+    const [deleteMode, setDeleteMode] = useState(false);
 
 
     if(selectedProduct){
