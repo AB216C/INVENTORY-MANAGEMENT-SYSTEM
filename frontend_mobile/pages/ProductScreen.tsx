@@ -1,0 +1,170 @@
+import {useEffect, useState} from 'react';
+import { ActivityIndicator, FlatList, StyleSheet, Text, View,Pressable} from 'react-native';
+import {Product} from '../types/product';
+import {getProducts} from '../services/productService';
+
+
+interface ProductsScreenProps{
+    onGoBack: () => void;
+    onEditProduct?:(product:Product)=>void;
+    editMode?:boolean;
+}
+
+export default function ProductsScreen({
+    onGoBack,
+    onEditProduct,
+    editMode=false
+}:ProductsScreenProps)
+{
+    const [products, setProducts] = useState<Product[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+    const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
+
+    useEffect(()=>{
+        async function loadProducts(){
+            try
+            {
+                const data = await getProducts();
+
+                setProducts(data);
+            } 
+            catch(err)
+            {
+                console.error('Product loading error:', err)
+                setError('Unable to load products')
+            }
+            finally
+            {
+                setLoading(false);
+            }
+        }
+
+        loadProducts();
+
+    }, []);
+
+    if (loading) 
+        {
+            return <ActivityIndicator size="large"/>;
+        }
+
+    if (error)
+        {
+            return <Text>{error}</Text>
+        }
+
+
+    return(
+        <View style={styles.container}>
+            <Text style={styles.title}>Products</Text>
+            <Pressable
+            style={styles.backButton}
+            onPress={onGoBack}>
+                <Text style={styles.backButtonText}> Back to Department</Text>
+            </Pressable>
+            <Text  style={{fontSize:17, fontWeight:'bold', marginBottom:12}}>Total Products:{products.length} </Text>
+
+            <FlatList 
+            data={products}
+            keyExtractor={(item)=>item.product_id}
+            
+            renderItem={({item})=> (
+            <View style={styles.product}>
+                <Text style={{fontSize:17, fontWeight:'bold'}}>
+                    {item.prod_name}
+                </Text>
+
+                <Text>SKU: {item.sku}</Text>
+
+                <Text>Price: ${item.prod_price}</Text>
+
+
+                <Pressable onPress={()=> setSelectedProduct(
+                    selectedProduct === item.product_id 
+                    ? null 
+                    : item.product_id
+                )}>
+
+                    <Text style={styles.detailsButton}>
+
+                        {selectedProduct === item.product_id 
+                        ?'Hide Details'
+                        :"View Details"}
+
+                    </Text>
+                </Pressable>
+
+                {
+                    selectedProduct === item.product_id && (
+                        <View>
+                            <Text>Description: {item.description||'No description available'}</Text>
+                            <Text>Reorder Level: {item.reorder_level}</Text>
+                        </View>
+                    )
+                }
+
+                {editMode && onEditProduct&&(
+                        <Pressable onPress={()=>onEditProduct(item)}>
+                            <Text style={styles.detailsButton}>Edit Product</Text>
+                        </Pressable>
+                )}
+            
+            </View>
+        
+            )}
+            
+            />
+
+        </View>
+
+    );
+}
+
+const styles = StyleSheet.create({
+
+    container:{
+        flex:1,
+        padding:15,
+        backgroundColor:'#176B45'
+    },
+    title:{
+        fontSize:28,
+        fontWeight:'bold',
+        marginBottom:10,
+        color:'#FFFFFF'
+    },
+
+    product:{
+        width:'100%',
+        backgroundColor:'#FFFFFF',
+        padding:14,
+        marginBottom:12,
+        borderRadius:8,
+        borderWidth:1,
+        borderColor:'#DDDDDD'
+
+    },
+    backButton: {
+        backgroundColor: '#F4C542',
+        padding:12,
+        marginTop:10,
+        marginBottom:20,
+        borderRadius:6,
+        alignSelf: 'flex-start',
+
+    },
+    backButtonText: {
+        color:'#202820',
+        fontSize:15,
+        fontWeight:'600',
+
+    },
+    detailsButton:{
+        color:'#176b45',
+        fontWeight:'bold',
+        marginTop:10,
+        marginBottom:8,
+    },
+
+})
