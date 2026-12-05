@@ -33,7 +33,7 @@ export default function CustomerScreen({onGoHome}:CustomerScreenProps)
             onPress={onGoHome}
             >
             
-                Back to IMS Dashboard
+                <Text>Back to IMS Dashboard</Text>
             </Pressable>
 
 

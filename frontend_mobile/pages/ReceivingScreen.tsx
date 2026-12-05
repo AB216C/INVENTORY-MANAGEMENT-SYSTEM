@@ -1,6 +1,11 @@
 import {View, Text, Pressable, StyleSheet} from 'react-native';
+
 import {useState} from 'react';
 import ProductScreen from './ProductScreen';
+import AddProductScreen from './AddProductScreen';
+import EditProductScreen from './EditProductScreen';
+import {Product} from '../types/product';
+
 
 interface InventoryScreenProps{
     onGoHome:() => void;
@@ -9,55 +14,91 @@ interface InventoryScreenProps{
 
 export default function InventoryScreen({onGoHome}:InventoryScreenProps)
 {
+
     const [showProducts, setShowProducts] = useState(false);
-        
-            if(showProducts){
-        
-                return (
-                    <ProductScreen
-                        onGoBack={()=>setShowProducts(false)}
-                    
-                    />
-                );
-            }
-    return (
+    const [showAddProduct, setShowAddProduct] = useState(false);
+    const [selectedProduct, setSelectedProduct] = useState<Product |null>(null);
+    const [editMode, setEditMode] = useState(false);
+
+
+
+    if(selectedProduct){
+        return (
+            <EditProductScreen
+
+        product = {selectedProduct}
+        onGoBack={()=>setSelectedProduct(null)}
+        />);
+    }
+    if (showProducts) {
+        return (
+            <ProductScreen
+                onGoBack={() => {
+                    setShowProducts(false);
+                    setEditMode(false);
+
+                }}
+                editMode={editMode}
+                onEditProduct={(product) => {
+                    setSelectedProduct(product);
+                    setShowProducts(false);
+                }}
+            />
+        );
+    }
+
+    if(showAddProduct){
+        return <AddProductScreen
+            onGoBack={()=>setShowAddProduct(false)}
+        />
+    }
+    
+        return (
 
         <View  style={styles.container}>
-            <Text  style={styles.title}>Receiving Operations</Text>
-
-
+            <Text  style={styles.title}>Inventory Management</Text>
             <Pressable 
             style={styles.backButton}
             onPress={onGoHome}
             >
-            
-                Back to IMS Dashboard
+            <Text> Back to IMS Dashboard </Text>
             </Pressable>
 
 
-            <Text>Inventory Products</Text>
+            <Text style={{fontWeight:'bold',marginBottom:10}}>Inventory Products</Text>
 
-            <Pressable  style={styles.button}>
-                <Text  
-                style={styles.textButton}
-                onPress={()=>setShowProducts(true)}
-                >View Products</Text>
+            <Pressable
+                style={styles.button}
+                onPress={() => {
+                    setEditMode(false);
+                    setShowProducts(true);
+                }}
+            >
+                <Text style={styles.textButton}>View Products</Text>
             </Pressable>
 
-            <Pressable  style={styles.button}>
+            <Pressable  
+                style={styles.button}
+                onPress={()=>setShowAddProduct(true)}
+                >
                 <Text  style={styles.textButton}>Add Product</Text>
             </Pressable>
 
-            <Pressable  style={styles.button}>
+            <Pressable  
+            style={styles.button}
+            onPress={()=>{
+                setEditMode(true);
+                setShowProducts(true);
+            }}
+            
+            >
                 <Text  style={styles.textButton}>Update Product</Text>
             </Pressable>
-
         </View>
 
         
     )
 }
-
 
 const styles = StyleSheet.create({
     container:{

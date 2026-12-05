@@ -83,7 +83,7 @@ export default function ProductsScreen({
             <Text style={styles.title}>Products</Text>
             {deleteMessage!==''&&
             (
-                <Text style={{fontSize:17, fontWeight:'bold', marginBottom:10, color:'#ad8383' }} >
+                <Text style={{fontSize:17, fontWeight:'bold', marginBottom:10, color:'#ab9f9f' }} >
                     {deleteMessage};
                 </Text>
             )}

@@ -34,7 +34,7 @@ export default function InventoryScreen({onGoHome}:InventoryScreenProps)
             onPress={onGoHome}
             >
             
-                Back to IMS Dashboard
+                <Text>Back to IMS Dashboard</Text>
             </Pressable>
 
 

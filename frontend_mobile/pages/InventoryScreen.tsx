@@ -6,6 +6,7 @@ import AddProductScreen from './AddProductScreen';
 import EditProductScreen from './EditProductScreen';
 import {Product} from '../types/product';
 
+
 interface InventoryScreenProps{
     onGoHome:() => void;
 }
@@ -35,8 +36,10 @@ export default function InventoryScreen({onGoHome}:InventoryScreenProps)
                 onGoBack={() => {
                     setShowProducts(false);
                     setEditMode(false);
+                    setDeleteMode(false);
                 }}
                 editMode={editMode}
+                deleteMode={deleteMode}
                 onEditProduct={(product) => {
                     setSelectedProduct(product);
                     setShowProducts(false);
@@ -55,14 +58,11 @@ export default function InventoryScreen({onGoHome}:InventoryScreenProps)
 
         <View  style={styles.container}>
             <Text  style={styles.title}>Inventory Management</Text>
-
-
             <Pressable 
             style={styles.backButton}
             onPress={onGoHome}
             >
-            
-                Back to IMS Dashboard
+            <Text> Back to IMS Dashboard </Text>
             </Pressable>
 
 
@@ -96,7 +96,14 @@ export default function InventoryScreen({onGoHome}:InventoryScreenProps)
                 <Text  style={styles.textButton}>Update Product</Text>
             </Pressable>
 
-            <Pressable  style={styles.button}>
+            <Pressable  
+                style={styles.button}
+                onPress={()=>{
+                    setEditMode(false);
+                    setDeleteMode(true);
+                    setShowProducts(true);
+                }}
+            >
                 <Text  style={styles.textButton}> Delete Product</Text>
             </Pressable>
 
@@ -105,8 +112,6 @@ export default function InventoryScreen({onGoHome}:InventoryScreenProps)
         
     )
 }
-
-
 
 const styles = StyleSheet.create({
     container:{
