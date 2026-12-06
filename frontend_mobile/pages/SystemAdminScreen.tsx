@@ -9,6 +9,7 @@ import AddCustomerScreen from './AddCustomerScreen';
 import EditCustomerScreen from './EditCustomerScreen';
 import {Customer} from '../types/customer';
 import SalesScreen from './SalesScreen';
+import PurchaseScreen from './PurchaseScreen';
 
 interface InventoryScreenProps {
     onGoHome: () => void;
@@ -42,6 +43,10 @@ export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
      // Sales CRUD State Variables
     const [showSales, setShowSales] = useState(false);
 
+    //Purchase State Variables
+    const [showPurchase, setShowPurchase] = useState(false);
+    const [purchaseProduct, setPurchaseProduct] = useState<Product | null>(null);
+
     // Edit Product Navigation
     if (selectedProduct) {
         return (
@@ -66,6 +71,11 @@ export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
                 onEditProduct={(product) => {
                     setSelectedProduct(product);
                     setShowProducts(false);
+                }}
+                onBuyProduct={(product)=>{
+                    setPurchaseProduct(product);
+                    setShowProducts(false);
+                    setShowPurchase(true);
                 }}
             />
         );
@@ -125,6 +135,21 @@ export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
         );
     }
 
+    //Purchase Product Navigation
+    if(showPurchase&&purchaseProduct)
+        {
+            return(
+                <PurchaseScreen
+                    product={purchaseProduct}
+                    onGoBack={()=>{
+                        setShowPurchase(false);
+                        setPurchaseProduct(null);
+                        setShowProducts(true);
+                    }}
+                />
+            )
+        }
+
     const showComingSoon = (feature: string) => {
         setMessage(`${feature} functionality is coming soon.`);
     };
@@ -141,14 +166,23 @@ export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
         </Pressable>
     );
 
-    // Display actual product listing
+    // Display actual product listing and allow adminstrators to purchase products
     if (activeSection === 'viewProducts') {
         return (
             <ProductScreen
                 onGoBack={() => setActiveSection('products')}
+                onBuyProduct={(product)=>{
+                    setPurchaseProduct(product);
+                    setActiveSection('products');
+                    setShowPurchase(true);
+                }}
             />
         );
     }
+
+
+
+
 
     // Management submenu
     if (activeSection !== 'home') {

@@ -7,6 +7,7 @@ import {deleteProduct} from '../services/productService';
 interface ProductsScreenProps{
     onGoBack: () => void;
     onEditProduct?:(product:Product)=>void;
+    onBuyProduct?:(product:Product)=>void;
     editMode?:boolean;
     deleteMode?:boolean;
 }
@@ -14,6 +15,7 @@ interface ProductsScreenProps{
 export default function ProductsScreen({
     onGoBack,
     onEditProduct,
+    onBuyProduct,
     editMode=false,
     deleteMode=false
 }:ProductsScreenProps)
@@ -108,20 +110,24 @@ export default function ProductsScreen({
 
                 <Text>Price: ${item.prod_price}</Text>
 
-
-                <Pressable onPress={()=> setSelectedProduct(
-                    selectedProduct === item.product_id 
-                    ? null 
-                    : item.product_id
+                {/* Allow users to expand or collapse product information. */}
+                <Pressable onPress={() => setSelectedProduct(
+                    selectedProduct === item.product_id
+                        ? null
+                        : item.product_id
                 )}>
-
                     <Text style={styles.detailsButton}>
-
-                        {selectedProduct === item.product_id 
-                        ?'Hide Details'
-                        :"View Details"}
-
+                        {selectedProduct === item.product_id
+                            ? 'Hide Details'
+                            : 'View Details'}
                     </Text>
+                </Pressable>
+
+                {/* Allow customers and administrators to purchase products directly. */}
+                <Pressable
+                    onPress={() => onBuyProduct?.(item)}
+                >
+                    <Text style={styles.buyButton}>Buy Product</Text>
                 </Pressable>
 
                 {
@@ -209,5 +215,11 @@ const styles = StyleSheet.create({
         fontWeight:'bold',
         marginTop:10,
         marginBottom:8,
+    },
+    buyButton: {
+        color: '#176B45',
+        fontWeight: 'bold',
+        marginTop: 10,
+        marginBottom: 8,
     },
 })

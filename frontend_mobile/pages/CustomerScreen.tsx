@@ -4,6 +4,8 @@ import {useState} from 'react';
 import ProductScreen from './ProductScreen';
 import AddCustomerScreen from './AddCustomerScreen';
 import CustomerInfoScreen from './CustomerInfoScreen';
+import {Product} from '../types/product';
+import PurchaseScreen from './PurchaseScreen';
 
 
 
@@ -19,6 +21,11 @@ export default function CustomerScreen({onGoHome}:CustomerScreenProps)
         const [showAddCustomer, setShowAddCustomer]=useState(false);
         const [showCustomerInfo, setShowCustomerInfo]=useState(false);
 
+        //Purchase Navigation: Store the selected product and control the purchase screen
+
+        const [showPurchase, setShowPurchase] = useState(false);
+        const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+
 
         //Product Information Navigation
         if(showProducts){
@@ -26,6 +33,11 @@ export default function CustomerScreen({onGoHome}:CustomerScreenProps)
             return (
                 <ProductScreen
                     onGoBack={()=>setShowProducts(false)}
+                    onBuyProduct={(product)=>{
+                        setSelectedProduct(product);
+                        setShowProducts(false);
+                        setShowPurchase(true);
+                    }}
                 
                 />
             );
@@ -47,6 +59,16 @@ export default function CustomerScreen({onGoHome}:CustomerScreenProps)
             return(
                 <CustomerInfoScreen
                     onGoBack={()=> setShowCustomerInfo(false)}
+                />
+            );
+        }
+
+        //Purchase Navigation
+        if(showPurchase&&selectedProduct){
+            return (
+                <PurchaseScreen 
+                    product={selectedProduct}
+                    onGoBack={()=>setShowPurchase(false)}
                 />
             );
         }
@@ -90,8 +112,6 @@ export default function CustomerScreen({onGoHome}:CustomerScreenProps)
             >
                 <Text  style={styles.textButton}>My Customer Information</Text>
             </Pressable>
-
-
 
         </View>
 
