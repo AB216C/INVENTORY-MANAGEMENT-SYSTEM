@@ -35,3 +35,9 @@ class Customer(db.Model):
         nullable=False
     )
 
+# One Customer canhave zero or many SaleHeader records
+
+sale_header = db.relationship(
+    "SaleHeader",
+    back_populates="customer"
+)

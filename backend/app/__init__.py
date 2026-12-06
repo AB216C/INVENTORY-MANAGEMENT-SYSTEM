@@ -5,6 +5,9 @@ from dotenv import load_dotenv
 from flask_cors import CORS
 
 from app.extensions import db
+from app.models.sale_header import SaleHeader
+from app.models.sale_item import SaleItem
+
 
 
 load_dotenv()
@@ -25,18 +28,22 @@ def create_app():
 
     db.init_app(app)
 
-    #Regiser created product model--> Schema --> Service --> routes to the application
+    #Register product model, Schema, Service, and routes with the application
     
     from app.routes.product_routes import product_bp
     app.register_blueprint(product_bp)
 
 
-
-    #Regiser created customer model--> Schema --> Service --> routes to the application
+    #Register customer model, Schema, Service, and routes with the application
     
     from app.routes.customer_routes import customer_bp
 
     app.register_blueprint(customer_bp)
+
+    #Register Sale Header and Sale Item models, Schemas, Services, and routes with the application
+
+    from app.routes.sale_routes import sale_bp
+    app.register_blueprint(sale_bp)
 
 
     return app

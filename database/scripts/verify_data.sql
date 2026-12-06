@@ -23,3 +23,7 @@ select * from Product;
 
 
 select * from customer;
+
+SELECT column_name
+FROM information_schema.columns
+WHERE table_name = 'sale_item';

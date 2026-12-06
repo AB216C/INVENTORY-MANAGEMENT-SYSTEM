@@ -8,7 +8,7 @@ import CustomerManagementScreen from './CustomerManagementScreen';
 import AddCustomerScreen from './AddCustomerScreen';
 import EditCustomerScreen from './EditCustomerScreen';
 import {Customer} from '../types/customer';
-import {getCustomers,deleteCustomer} from '../services/customerService';
+import SalesScreen from './SalesScreen';
 
 interface InventoryScreenProps {
     onGoHome: () => void;
@@ -20,6 +20,7 @@ type AdminSection =
     | 'customers'
     | 'suppliers'
     | 'inventory'
+    | 'sales'
     | 'viewProducts';
 
 export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
@@ -38,6 +39,8 @@ export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
     const [showAddCustomer, setShowAddCustomer] = useState(false);
     const [selectedCustomer, setSelectedCustomer]=useState<Customer | null>(null);
 
+     // Sales CRUD State Variables
+    const [showSales, setShowSales] = useState(false);
 
     // Edit Product Navigation
     if (selectedProduct) {
@@ -112,6 +115,16 @@ export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
         );
     }
 
+    //Sales Management Navigation
+    if(showSales){
+        return(
+            <SalesScreen
+                onGoBack={()=>setShowSales(false)}
+            />
+
+        );
+    }
+
     const showComingSoon = (feature: string) => {
         setMessage(`${feature} functionality is coming soon.`);
     };
@@ -144,7 +157,8 @@ export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
             products: 'Manage Products',
             customers: 'Manage Customers',
             suppliers: 'Manage Suppliers',
-            inventory: 'Manage Inventory'
+            inventory: 'Manage Inventory',
+            sales: 'Manage Sales'
         };
 
         return (
@@ -194,7 +208,6 @@ export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
                         })}
                     </>
                 )}
-                
 
                 {activeSection === 'customers' && (
                     <>
@@ -260,6 +273,16 @@ export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
                     </>
                 )}
 
+                {/*Sale Management Options*/}
+
+                {activeSection === 'sales' && (
+                    <>
+                        {renderButton('View Sales', ()=>{
+                            setShowSales(true);
+                        })}
+                    </>
+                )}
+
                 {/* Inline feedback message */}
                 {message !== '' && (
                     <View style={styles.messageContainer}>
@@ -273,7 +296,7 @@ export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
         );
     }
 
-    // Main System Administration screen
+    {/*Main System Administration screen*/} 
     return (
         <View style={styles.container}>
 
@@ -310,6 +333,11 @@ export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
                 setActiveSection('inventory')
             )}
 
+            {/*Navigate to Sales Management*/}
+            {renderButton('Manage Sales', ()=>
+
+                setActiveSection('sales')
+            )}
         </View>
     );
 }

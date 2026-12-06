@@ -47,3 +47,10 @@ class Product(db.Model):
         db.Integer,
         nullable=False
     )
+
+    # One product can have zero or many SaleItem the Sale_item
+
+sale_items = db.relationship(
+    "SaleItem",
+    back_populates="product"
+)
