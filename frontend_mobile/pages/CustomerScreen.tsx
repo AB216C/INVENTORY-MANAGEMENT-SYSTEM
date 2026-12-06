@@ -2,6 +2,10 @@ import {View, Text, Pressable, StyleSheet} from 'react-native';
 
 import {useState} from 'react';
 import ProductScreen from './ProductScreen';
+import AddCustomerScreen from './AddCustomerScreen';
+import CustomerInfoScreen from './CustomerInfoScreen';
+
+
 
 interface CustomerScreenProps{
     onGoHome:() => void;
@@ -12,7 +16,11 @@ export default function CustomerScreen({onGoHome}:CustomerScreenProps)
 {
 
         const [showProducts, setShowProducts] = useState(false);
-    
+        const [showAddCustomer, setShowAddCustomer]=useState(false);
+        const [showCustomerInfo, setShowCustomerInfo]=useState(false);
+
+
+        //Product Information Navigation
         if(showProducts){
     
             return (
@@ -22,6 +30,28 @@ export default function CustomerScreen({onGoHome}:CustomerScreenProps)
                 />
             );
         }
+
+         //Customer Registration Navigation
+
+        if(showAddCustomer) {
+            return (
+                <AddCustomerScreen
+                    onGoBack={()=>setShowAddCustomer(false)}
+                />
+            );
+
+        }
+
+        //Customer Information Navigation
+        if(showCustomerInfo){
+            return(
+                <CustomerInfoScreen
+                    onGoBack={()=> setShowCustomerInfo(false)}
+                />
+            );
+        }
+
+
     return (
 
         <View  style={styles.container}>
@@ -47,9 +77,21 @@ export default function CustomerScreen({onGoHome}:CustomerScreenProps)
                 <Text  style={styles.textButton}>View Products</Text>
             </Pressable>
 
-            <Pressable  style={styles.button}>
-                <Text  style={styles.textButton}>View Customer Information</Text>
+            <Pressable
+                style={styles.button}
+                onPress={()=> setShowAddCustomer(true)}
+            >
+                <Text  style={styles.textButton}>Register as Customer</Text>
             </Pressable>
+
+            <Pressable
+                style={styles.button}
+                onPress={()=> setShowCustomerInfo(true)}
+            >
+                <Text  style={styles.textButton}>My Customer Information</Text>
+            </Pressable>
+
+
 
         </View>
 

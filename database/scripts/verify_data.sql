@@ -20,3 +20,6 @@ ORDER BY table_name, ordinal_position;
 
 
 select * from Product;
+
+
+select * from customer;

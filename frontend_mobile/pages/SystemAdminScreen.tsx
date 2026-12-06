@@ -1,35 +1,46 @@
-import {View, Text, Pressable, StyleSheet} from 'react-native';
-
-import {useState} from 'react';
+import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { useState } from 'react';
 import ProductScreen from './ProductScreen';
 import AddProductScreen from './AddProductScreen';
 import EditProductScreen from './EditProductScreen';
 import {Product} from '../types/product';
 
-
-interface InventoryScreenProps{
-    onGoHome:() => void;
+interface InventoryScreenProps {
+    onGoHome: () => void;
 }
 
+type AdminSection =
+    | 'home'
+    | 'products'
+    | 'customers'
+    | 'suppliers'
+    | 'inventory'
+    | 'viewProducts';
 
-export default function InventoryScreen({onGoHome}:InventoryScreenProps)
-{
+export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
 
+    const [activeSection, setActiveSection] = useState<AdminSection>('home');
+    const [message, setMessage] = useState('');
+
+    // Product CRUD State Variables
     const [showProducts, setShowProducts] = useState(false);
     const [showAddProduct, setShowAddProduct] = useState(false);
-    const [selectedProduct, setSelectedProduct] = useState<Product |null>(null);
+    const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
     const [editMode, setEditMode] = useState(false);
     const [deleteMode, setDeleteMode] = useState(false);
 
 
-    if(selectedProduct){
+    // Edit Product Navigation
+    if (selectedProduct) {
         return (
             <EditProductScreen
-
-        product = {selectedProduct}
-        onGoBack={()=>setSelectedProduct(null)}
-        />);
+                product={selectedProduct}
+                onGoBack={() => setSelectedProduct(null)}
+            />
+        );
     }
+
+    // View, Update and Delete Product Navigation
     if (showProducts) {
         return (
             <ProductScreen
@@ -48,111 +59,271 @@ export default function InventoryScreen({onGoHome}:InventoryScreenProps)
         );
     }
 
-    if(showAddProduct){
-        return <AddProductScreen
-            onGoBack={()=>setShowAddProduct(false)}
-        />
-    }
-    
+    // Add Product Navigation
+    if (showAddProduct) {
         return (
+            <AddProductScreen
+                onGoBack={() => setShowAddProduct(false)}
+            />
+        );
+    }
 
-        <View  style={styles.container}>
-            <Text  style={styles.title}> System Administration</Text>
-            <Pressable 
-            style={styles.backButton}
-            onPress={onGoHome}
-            >
-            <Text> Back to IMS Dashboard </Text>
-            </Pressable>
+    const showComingSoon = (feature: string) => {
+        setMessage(`${feature} functionality is coming soon.`);
+    };
 
+    const renderButton = (label: string, onPress: () => void) => (
+        <Pressable
+            style={styles.button}
+            onPress={() => {
+                setMessage('');
+                onPress();
+            }}
+        >
+            <Text style={styles.textButton}>{label}</Text>
+        </Pressable>
+    );
 
-            <Text style={{fontWeight:'bold',marginBottom:10}}>Inventory Products</Text>
+    // Display actual product listing
+    if (activeSection === 'viewProducts') {
+        return (
+            <ProductScreen
+                onGoBack={() => setActiveSection('products')}
+            />
+        );
+    }
+
+    // Management submenu
+    if (activeSection !== 'home') {
+
+        const sectionTitles: Record<string, string> = {
+            products: 'Manage Products',
+            customers: 'Manage Customers',
+            suppliers: 'Manage Suppliers',
+            inventory: 'Manage Inventory'
+        };
+
+        return (
+            <View style={styles.container}>
+
+                <Text style={styles.title}>
+                    {sectionTitles[activeSection]}
+                </Text>
+
+                <Pressable
+                    style={styles.backButton}
+                    onPress={() => {
+                        setMessage('');
+                        setActiveSection('home');
+                    }}
+                >
+                    <Text style={styles.backText}>
+                        Back to Administration
+                    </Text>
+                </Pressable>
+                {activeSection === 'products' && (
+                    <>
+                        {/* View Products */}
+                        {renderButton('View Products', () => {
+                            setEditMode(false);
+                            setDeleteMode(false);
+                            setShowProducts(true);
+                        })}
+
+                        {/* Add Product */}
+                        {renderButton('Add Product', () => {
+                            setShowAddProduct(true);
+                        })}
+
+                        {/* Update Product */}
+                        {renderButton('Update Product', () => {
+                            setEditMode(true);
+                            setDeleteMode(false);
+                            setShowProducts(true);
+                        })}
+
+                        {/* Delete Product */}
+                        {renderButton('Delete Product', () => {
+                            setEditMode(false);
+                            setDeleteMode(true);
+                            setShowProducts(true);
+                        })}
+                    </>
+                )}
+                
+
+                {activeSection === 'customers' && (
+                    <>
+                        {renderButton('View Customers', () =>
+                            showComingSoon('View Customers')
+                        )}
+
+                        {renderButton('Register Customer', () =>
+                            showComingSoon('Register Customer')
+                        )}
+
+                        {renderButton('Update Customer', () =>
+                            showComingSoon('Update Customer')
+                        )}
+
+                        {renderButton('Delete Customer', () =>
+                            showComingSoon('Delete Customer')
+                        )}
+                    </>
+                )}
+
+                {activeSection === 'suppliers' && (
+                    <>
+                        {renderButton('View Suppliers', () =>
+                            showComingSoon('View Suppliers')
+                        )}
+
+                        {renderButton('Add Supplier', () =>
+                            showComingSoon('Add Supplier')
+                        )}
+
+                        {renderButton('Update Supplier', () =>
+                            showComingSoon('Update Supplier')
+                        )}
+
+                        {renderButton('Delete Supplier', () =>
+                            showComingSoon('Delete Supplier')
+                        )}
+                    </>
+                )}
+
+                {activeSection === 'inventory' && (
+                    <>
+                        {renderButton('View Inventory', () =>
+                            showComingSoon('View Inventory')
+                        )}
+
+                        {renderButton('Update Stock', () =>
+                            showComingSoon('Update Stock')
+                        )}
+
+                        {renderButton('Stock Movements', () =>
+                            showComingSoon('Stock Movements')
+                        )}
+                    </>
+                )}
+
+                {/* Inline feedback message */}
+                {message !== '' && (
+                    <View style={styles.messageContainer}>
+                        <Text style={styles.messageText}>
+                            {message}
+                        </Text>
+                    </View>
+                )}
+
+            </View>
+        );
+    }
+
+    // Main System Administration screen
+    return (
+        <View style={styles.container}>
+
+            <Text style={styles.title}>
+                System Administration
+            </Text>
 
             <Pressable
-                style={styles.button}
-                onPress={() => {
-                    setEditMode(false);
-                    setShowProducts(true);
-                }}
+                style={styles.backButton}
+                onPress={onGoHome}
             >
-                <Text style={styles.textButton}>View Products</Text>
+                <Text style={styles.backText}>
+                    Back to IMS Dashboard
+                </Text>
             </Pressable>
 
-            <Pressable  
-                style={styles.button}
-                onPress={()=>setShowAddProduct(true)}
-                >
-                <Text  style={styles.textButton}>Add Product</Text>
-            </Pressable>
+            <Text style={styles.subtitle}>
+                Administration Modules
+            </Text>
 
-            <Pressable  
-            style={styles.button}
-            onPress={()=>{
-                setEditMode(true);
-                setShowProducts(true);
-            }}
-            
-            >
-                <Text  style={styles.textButton}>Update Product</Text>
-            </Pressable>
+            {renderButton('Manage Products', () =>
+                setActiveSection('products')
+            )}
 
-            <Pressable  
-                style={styles.button}
-                onPress={()=>{
-                    setEditMode(false);
-                    setDeleteMode(true);
-                    setShowProducts(true);
-                }}
-            >
-                <Text  style={styles.textButton}> Delete Product</Text>
-            </Pressable>
+            {renderButton('Manage Customers', () =>
+                setActiveSection('customers')
+            )}
+
+            {renderButton('Manage Suppliers', () =>
+                setActiveSection('suppliers')
+            )}
+
+            {renderButton('Manage Inventory', () =>
+                setActiveSection('inventory')
+            )}
 
         </View>
-
-        
-    )
+    );
 }
 
 const styles = StyleSheet.create({
-    container:{
 
-        flex:1,
-        padding:15,
-        backgroundColor:'#F0F5F1'
-
+    container: {
+        flex: 1,
+        padding: 15,
+        backgroundColor: '#F0F5F1'
     },
 
-    title:{
-        fontSize:24,
+    title: {
+        fontSize: 24,
         fontWeight: 'bold',
-        color:'#176B45',
-        marginBottom:15,
-
+        color: '#176B45',
+        marginBottom: 15
     },
 
-    backButton:{
-
-        backgroundColor:'#F4C542',
-        padding:12,
-        marginBottom:12,
-        alignSelf:'flex-start',
-        borderRadius:6,
-
+    subtitle: {
+        fontSize: 16,
+        fontWeight: '600',
+        marginBottom: 12,
+        color: '#333333'
     },
 
-    button:{
-
-        backgroundColor:'#176B45',
-        padding:14,
-        marginBottom:12,
-        borderRadius:8,
-
+    backButton: {
+        backgroundColor: '#F4C542',
+        padding: 12,
+        marginBottom: 20,
+        alignSelf: 'flex-start',
+        borderRadius: 6
     },
 
-    textButton:{
-        color:'#FFFFFF',
-        fontWeight:'600',
-        textAlign:'center',
+    backText: {
+        color: '#222222',
+        fontWeight: '600'
+    },
 
+    button: {
+        backgroundColor: '#176B45',
+        padding: 16,
+        marginBottom: 12,
+        borderRadius: 8
+    },
+
+    textButton: {
+        color: '#FFFFFF',
+        fontWeight: '600',
+        textAlign: 'center',
+        fontSize: 15
+    },
+
+    messageContainer: {
+        backgroundColor: '#E3F2E8',
+        borderLeftWidth: 4,
+        borderLeftColor: '#176B45',
+        padding: 14,
+        marginTop: 10,
+        borderRadius: 6
+    },
+
+    messageText: {
+        color: '#176B45',
+        fontWeight: '600',
+        fontSize: 14
     }
-})
+
+});
