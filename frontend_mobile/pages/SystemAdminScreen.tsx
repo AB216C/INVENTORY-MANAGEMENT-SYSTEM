@@ -4,6 +4,11 @@ import ProductScreen from './ProductScreen';
 import AddProductScreen from './AddProductScreen';
 import EditProductScreen from './EditProductScreen';
 import {Product} from '../types/product';
+import CustomerManagementScreen from './CustomerManagementScreen';
+import AddCustomerScreen from './AddCustomerScreen';
+import EditCustomerScreen from './EditCustomerScreen';
+import {Customer} from '../types/customer';
+import {getCustomers,deleteCustomer} from '../services/customerService';
 
 interface InventoryScreenProps {
     onGoHome: () => void;
@@ -28,6 +33,10 @@ export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
     const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
     const [editMode, setEditMode] = useState(false);
     const [deleteMode, setDeleteMode] = useState(false);
+      // Customer CRUD State Variables
+    const [showCustomers, setShowCustomers] = useState(false);
+    const [showAddCustomer, setShowAddCustomer] = useState(false);
+    const [selectedCustomer, setSelectedCustomer]=useState<Customer | null>(null);
 
 
     // Edit Product Navigation
@@ -64,6 +73,41 @@ export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
         return (
             <AddProductScreen
                 onGoBack={() => setShowAddProduct(false)}
+            />
+        );
+    }
+
+    // Customer Management Navigation
+    if (showCustomers) {
+        return (
+            <CustomerManagementScreen
+                onGoBack={() => setShowCustomers(false)}
+                editMode={editMode}
+                deleteMode={deleteMode}
+                onEditCustomer={(customer) => {
+                    setSelectedCustomer(customer);
+                    setShowCustomers(false);
+                }}
+            />
+        );
+    }
+
+    //Add Customer Navigation
+    if(showAddCustomer)
+        {
+            return (
+                <AddCustomerScreen
+                    onGoBack={()=>setShowAddCustomer(false)}
+                />
+            )
+        }
+
+    // Edit Customer Navigation
+    if (selectedCustomer) {
+        return (
+            <EditCustomerScreen
+                customer={selectedCustomer}
+                onGoBack={() => setSelectedCustomer(null)}
             />
         );
     }
@@ -154,21 +198,29 @@ export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
 
                 {activeSection === 'customers' && (
                     <>
-                        {renderButton('View Customers', () =>
-                            showComingSoon('View Customers')
-                        )}
+                        {renderButton('View Customers', () =>{
+                            setEditMode(false);
+                            setDeleteMode(false);
+                            setShowCustomers(true);
+                        })}
 
-                        {renderButton('Register Customer', () =>
-                            showComingSoon('Register Customer')
-                        )}
+                        {renderButton('Register Customer', () => {
+                            setEditMode(true);
+                            setDeleteMode(false);
+                            setShowAddCustomer(true)
+                        })}
 
-                        {renderButton('Update Customer', () =>
-                            showComingSoon('Update Customer')
-                        )}
+                        {renderButton('Update Customer', () => {
+                            setEditMode(true);
+                            setDeleteMode(false);
+                            setShowCustomers(true);
+                        })}
 
-                        {renderButton('Delete Customer', () =>
-                            showComingSoon('Delete Customer')
-                        )}
+                        {renderButton('Delete Customer', () => {
+                            setEditMode(false);
+                            setDeleteMode(true);
+                            setShowCustomers(true);
+                        })}
                     </>
                 )}
 
