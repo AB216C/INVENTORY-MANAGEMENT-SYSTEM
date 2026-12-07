@@ -1,21 +1,33 @@
-import os
+"""
+Application Main Factory
+-------------------
+Creates and configures the Flask application, initializes database
+connectivity, enables cross-origin requests, and registers API routes.
+"""
 
+#Import environment and Flask Appplication configuration tools
+import os
 from flask import Flask
 from dotenv import load_dotenv
 from flask_cors import CORS
 
+#import the shared SQLAlchemy database instance
 from app.extensions import db
+
+#Import sales modles so SQLAlchemy registers them with the database metadata
 from app.models.sale_header import SaleHeader
 from app.models.sale_item import SaleItem
 
-
-
+#Load environment variables from the .env file
 load_dotenv()
 
 
 def create_app():
+
+    #Initializing Flask Application
     app = Flask(__name__)
 
+    #Allow requests from the configured Expo development servers
     CORS(app, resources={
         r"/api/*":{"origins":["http://localhost:8081",
                             "http://localhost:8082",
@@ -23,28 +35,34 @@ def create_app():
                             "http://localhost:8084"]}
     })
 
+
+    #Configure the database connection using the environment vaarialble
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
+
+    #Connect the SQLAlchemy database instance to the Flask application
     db.init_app(app)
 
-    #Register product model, Schema, Service, and routes with the application
+    #Register product api routes
     
     from app.routes.product_routes import product_bp
     app.register_blueprint(product_bp)
 
 
-    #Register customer model, Schema, Service, and routes with the application
+    #Register customer api routes
     
     from app.routes.customer_routes import customer_bp
 
     app.register_blueprint(customer_bp)
 
-    #Register Sale Header and Sale Item models, Schemas, Services, and routes with the application
+    #Register Sale API routes for sale headers and sale items
 
     from app.routes.sale_routes import sale_bp
     app.register_blueprint(sale_bp)
 
+
+    #Return Full configured Flask Application
 
     return app
 

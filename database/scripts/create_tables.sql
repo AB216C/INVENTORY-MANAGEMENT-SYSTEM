@@ -1,3 +1,8 @@
+--INVENTORY MANAGMEENT SYSTEM: DATABASE TABLE CREATION
+
+--PURPOSE: Define the database structure, including primary keys, 
+--foreign keys, datatypes, and integrity constraints
+
 -- Table1: Product
 CREATE TABLE Product (
 ProductID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -82,5 +87,6 @@ FOREIGN KEY(ProductID) REFERENCES Product (ProductID),
 UNIQUE(ProductID, Location)
 );
 
-
+-- DATABASE VERIFICATION
+-- Display name of the currently connected database
 SELECT current_database();
