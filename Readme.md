@@ -2,21 +2,21 @@
 
 TEST BACKEND ROUTES
 
-http://127.0.0.1:5001/api/products/
-
-
+http://127.0.0.1:5001/api/
 
 FUTURE FEATURES
 
 Error Handling and transaction Safety
 Pagination
 Product Search and filtering
+Supplier and Receiving screens
+Website for the frontend
+
 
 CHECK Versions for node js and npm before going for frontend part
 
 node -v 
 npm -v
-
 
 RUN BACKEND
 

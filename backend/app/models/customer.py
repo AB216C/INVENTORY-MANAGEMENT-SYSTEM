@@ -44,7 +44,7 @@ class Customer(db.Model):
     )
 
 # Customer-Sales Relationship
-# One Customer canhave zero or many Sales records
+# One Customer can have zero or many Sales records
 
 sale_header = db.relationship(
     "SaleHeader",

@@ -40,10 +40,10 @@ export default function AddCustomerScreen({onGoBack}: AddCustomerScreenProps) {
         await createCustomer(newCustomer);
 
         //Display confirmation after successful registration
-        setSuccessMessage('Customer regerstered successfully');
+        setSuccessMessage('Customer registered successfully');
 
         }catch(error){
-            console.error('Customer registrationerror:',error);
+            console.error('Customer registration error:',error);
             setErrorMessage('Unable to register customer');
         }
 

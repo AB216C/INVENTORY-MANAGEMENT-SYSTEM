@@ -1,7 +1,6 @@
 /**
  * Add Product Screen: 
- * Provides a form for registering new Products by collecting
- * their personal and contact information and submitting it
+ * Provides a form for registering new Products by collecting their information and submitting it
  * to the backend through the Product service.
  */
 
