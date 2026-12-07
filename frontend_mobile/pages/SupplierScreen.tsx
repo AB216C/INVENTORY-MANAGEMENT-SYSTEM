@@ -1,9 +1,16 @@
+/**
+ * Supplier Management Screen:
+ * Provides access to supplier-related information and product
+ * management navigation, with a callback to return to the
+ * main Inventory Management System dashboard.
+ */
+
+
 import {View, Text, Pressable, StyleSheet} from 'react-native';
 import {useState} from 'react';
 import ProductScreen from './ProductScreen';
 
-
-
+// Define the navigation callback required by this screen.
 interface InventoryScreenProps{
     onGoHome:() => void;
 }
@@ -11,8 +18,12 @@ interface InventoryScreenProps{
 
 export default function InventoryScreen({onGoHome}:InventoryScreenProps)
 {
+    // Navigation State
+    // Track whether the product management screen should be displayed.
     const [showProducts, setShowProducts] = useState(false);
     
+    // Product Screen Navigation
+    // Display the product screen when the user selects View Products.
         if(showProducts){
     
             return (
@@ -23,6 +34,8 @@ export default function InventoryScreen({onGoHome}:InventoryScreenProps)
             );
         }
 
+    // Supplier Management Interface
+    // Render supplier-related options and navigation controls.
     return (
 
         <View  style={styles.container}>
@@ -57,6 +70,7 @@ export default function InventoryScreen({onGoHome}:InventoryScreenProps)
     )
 }
 
+//Screen Styling
 const styles = StyleSheet.create({
     container:{
 

@@ -1,19 +1,33 @@
+/**
+ * Add Customer Screen
+ * Provides a form for registering new customers by collecting
+ * their personal and contact information and submitting it
+ * to the backend through the customer service.
+ */
 import {useState} from 'react';
 import {View, Text, TextInput, Pressable, StyleSheet} from 'react-native';
 import {createCustomer} from '../services/customerService';
 
+// Define the navigation callback required by this screen
 interface AddCustomerScreenProps {
     onGoBack: () => void;
 }
 
 export default function AddCustomerScreen({onGoBack}: AddCustomerScreenProps) {
+    //Customer Form state
+    // Store the values entered into the customer registration form
     const [custName, setCustName] = useState('');
     const [phone, setPhone] = useState('');
     const [email, setEmail] = useState('');
     const [address, setAddress] = useState('');
+
+    //Form feedback State
+    //Store success and error messages returned during registration
     const [successMessage,setSuccessMessage]=useState('');
     const [errorMessage, setErrorMessage]=useState('');
 
+    //Customer Registration Handler
+    //Collect the form data and submit the new customer to the backend
     async function handleRegisterCustomer(){
 
         try {
@@ -25,6 +39,7 @@ export default function AddCustomerScreen({onGoBack}: AddCustomerScreenProps) {
             };
         await createCustomer(newCustomer);
 
+        //Display confirmation after successful registration
         setSuccessMessage('Customer regerstered successfully');
 
         }catch(error){
@@ -34,6 +49,8 @@ export default function AddCustomerScreen({onGoBack}: AddCustomerScreenProps) {
 
     }
 
+    //Customer Registration form
+    //Render input fields, registration feedback, and navigation controls
     return (
         <View style={styles.container}>
             <Text style={styles.title}>Register Customer</Text>
@@ -47,7 +64,7 @@ export default function AddCustomerScreen({onGoBack}: AddCustomerScreenProps) {
                     {errorMessage}
                 </Text>
             )}
-
+            {/*Customer Information Inputs*/}
             <Text>Customer Name</Text>
             <TextInput
                 style={styles.input}
@@ -79,7 +96,7 @@ export default function AddCustomerScreen({onGoBack}: AddCustomerScreenProps) {
                 onChangeText={setAddress}
                 placeholder="Enter address"
             />
-
+            {/*Submit Customer Registration form*/}
             <Pressable 
                 style={styles.button}
                 onPress={handleRegisterCustomer}
@@ -87,7 +104,7 @@ export default function AddCustomerScreen({onGoBack}: AddCustomerScreenProps) {
                 <Text style={styles.buttonText}>Register Customer</Text>
 
             </Pressable>
-
+            {/*Return Customer Management screen*/}
             <Pressable style={styles.backButton} onPress={onGoBack}>
                 <Text>Back to Customers</Text>
             </Pressable>
@@ -95,6 +112,7 @@ export default function AddCustomerScreen({onGoBack}: AddCustomerScreenProps) {
     );
 }
 
+//Screen Styling: Layouts, color, spacing, and appearance of the form elmeents
 const styles = StyleSheet.create({
     container: {
         flex: 1,

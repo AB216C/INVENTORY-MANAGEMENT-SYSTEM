@@ -180,10 +180,6 @@ export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
         );
     }
 
-
-
-
-
     // Management submenu
     if (activeSection !== 'home') {
 

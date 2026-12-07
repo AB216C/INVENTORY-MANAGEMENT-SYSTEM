@@ -1,18 +1,29 @@
+/**
+ * Customer Information Screen:
+ * Allows customers to retrieve their registered information
+ * using their email address and navigate to the customer
+ * information editing screen.
+ */
+
 import {View, Text, Pressable, StyleSheet, TextInput} from 'react-native';
 import {useState} from 'react';
 import {getCustomers} from '../services/customerService';
 import {Customer} from '../types/customer';
 import EditCustomerScreen from'./EditCustomerScreen';
 
+
+//Define the navigation callback required by this screen
 interface CustomerInfoScreenProps {
     onGoBack: () => void;
 }
+
 
 export default function CustomerInfoScreen({
     onGoBack
 }: CustomerInfoScreenProps) {
 
     // Customer Information State Variables
+    //Store the search mail, retrieved customer, feedback messages, and current editing mode
     const [email, setEmail] = useState('');
     const [customer, setCustomer] = useState<Customer | null>(null);
     const [successMessage, setSuccessMessage] = useState('');
@@ -20,7 +31,7 @@ export default function CustomerInfoScreen({
     const [editMode, setEditMode] = useState(false);
 
 
-
+    //Display the editing screen when a customer is selected for editing
     if(editMode&&customer){
         return (
             <EditCustomerScreen
@@ -32,6 +43,8 @@ export default function CustomerInfoScreen({
     }
 
     // Search Customer Using Email
+    //Retrieve the customer records and locate the customer 
+    // using the email address entered in the search field
     async function handleSearchCustomer() {
         setSuccessMessage('');
         setErrorMessage('');
@@ -57,12 +70,13 @@ export default function CustomerInfoScreen({
             setErrorMessage('Unable to retrieve customer information');
         }
     }
-
+    // Render the email search form, customer details, feedback messages,
+    // and navigation controls.
     return (
         <View style={styles.container}>
             <Text style={styles.title}>My Customer Information</Text>
 
-            {/* Email Search */}
+            {/* Customer Email Search */}
             <Text>Enter your registered email:</Text>
 
             <TextInput
@@ -73,8 +87,6 @@ export default function CustomerInfoScreen({
                 keyboardType="email-address"
                 autoCapitalize="none"
             />
-
-
 
             {/* Search Button */}
             <Pressable

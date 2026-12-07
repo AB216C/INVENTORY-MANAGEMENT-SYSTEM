@@ -1,6 +1,17 @@
+/**
+ * Sale Service:
+ * Handles communication between the frontend and the backend
+ * Sales API using HTTP requests.
+ * Supports retrieving sales transactions, retrieving their
+ * associated sale items, creating sales, and adding products to existing sales transactions.
+ */
+
 
 import { SaleHeader, SaleItem } from '../types/sale';
 
+
+// Backend Sales API Configuration
+// Define the base URL used for all sales-related API requests.
 const API_URL = 'http://127.0.0.1:5001/api/sales/';
 
 // Retrieve all sales transactions

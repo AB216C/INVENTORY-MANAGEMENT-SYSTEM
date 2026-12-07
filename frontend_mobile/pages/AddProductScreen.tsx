@@ -1,23 +1,38 @@
+/**
+ * Add Product Screen: 
+ * Provides a form for registering new Products by collecting
+ * their personal and contact information and submitting it
+ * to the backend through the Product service.
+ */
+
 import {View, Text, TextInput, Pressable, StyleSheet, Alert} from 'react-native';
 import {createProduct} from '../services/productService';
 
 import {useState} from 'react';
 
+
+//Define the navigation callback required by this screen
 interface AddProductScreenProps{
     onGoBack:() => void;
 }
 
 export default function AddProductScreen({onGoBack}:AddProductScreenProps){
 
+    //Product form state
+    //Store the values entered into the Product registration form
     const [sku, setSku] = useState('');
     const [prodName, setProdName] = useState('');
     const [description, setDescription] = useState('');
     const [prodPrice, setProdPrice] = useState('');
     const [reorderLevel, setReorderLevel] = useState('');
+
+    //Form Feedback State
+    //Store succes and eerror messages returned during registration
     const [successMessage,setSuccessMessage]=useState('');
     const [errorMessage, setErrorMessage]=useState('');
 
-
+    //Product Registration handler
+    //Collect the form data and submit the new Product to the backend
     async function handleSaveProduct(){
         const newProduct = {
             sku:sku,
@@ -32,16 +47,9 @@ export default function AddProductScreen({onGoBack}:AddProductScreenProps){
 
         try {
             const savedProduct = await createProduct(newProduct);
-
+            //Display confirmation after successful registration
             setSuccessMessage( `${savedProduct.prod_name} has been saved successfully!`);
 
-            setSku('');
-            setProdName('');
-            setDescription('');
-            setProdPrice('');
-            setReorderLevel('');
-
-  
         }
         catch(error){
             console.error('Error creating product',error);
@@ -49,15 +57,21 @@ export default function AddProductScreen({onGoBack}:AddProductScreenProps){
             setErrorMessage( 'Unable to save prouct. Please try again');
         }
     }
+    //Product Registration form
+    //Render input fields, registration feedback, and navigation controls
 
     return (
         <View style={styles.container}>
             <Text style={styles.title}>Add New Product</Text>
+
+            {/*Display registration success feedback when product is saved*/}
             {successMessage !== ''&&(
                 <Text style={styles.successMessage}>
                     {successMessage}
                 </Text>
             )}
+
+            {/*Display error feeedback when product registrationfails*/}
             {errorMessage !== '' && (
                 <Text style={styles.errorMessage}>
                     {errorMessage}
@@ -65,8 +79,10 @@ export default function AddProductScreen({onGoBack}:AddProductScreenProps){
             )
 
             }
+            {/*Product Information Form*/}
             <View style={styles.form}>
 
+                {/*Product SKU input*/}
                 <View style={styles.formGroup}>
                     <Text style={styles.label}>SKU</Text>
                     <TextInput 
@@ -78,7 +94,7 @@ export default function AddProductScreen({onGoBack}:AddProductScreenProps){
                 </View>
 
 
-
+                {/*Product name input*/}
                 <View style={styles.formGroup}>
                     <Text style={styles.label}>Product Name</Text>
                     <TextInput 
@@ -122,12 +138,14 @@ export default function AddProductScreen({onGoBack}:AddProductScreenProps){
                     />
                 </View>
 
+            {/*Form submission and controls*/}
                 <View style={styles.formGroup}>
             
+                    {/*Save the new product information*/}
                     <Pressable   style={styles.saveButton} onPress={handleSaveProduct}>
                         <Text   style={styles.buttonText}>Save Product Information</Text>
                     </Pressable>
-
+                    {/*Return to the inventory screen*/}
                     <Pressable  style={styles.backButton}  onPress={onGoBack}>
                         <Text   style={styles.buttonText}>Back to Inventory</Text>
                     </Pressable>
@@ -141,6 +159,7 @@ export default function AddProductScreen({onGoBack}:AddProductScreenProps){
 
 }
 
+//Screen styling
 
 const styles = StyleSheet.create({
 
