@@ -17,6 +17,7 @@ from app.extensions import db
 #Import sales modles so SQLAlchemy registers them with the database metadata
 from app.models.sale_header import SaleHeader
 from app.models.sale_item import SaleItem
+from app.models.supplier import Supplier
 
 #Load environment variables from the .env file
 load_dotenv()
@@ -55,6 +56,12 @@ def create_app():
     from app.routes.customer_routes import customer_bp
 
     app.register_blueprint(customer_bp)
+
+        #Register customer api routes
+    
+    from app.routes.supplier_routes import supplier_bp
+
+    app.register_blueprint(supplier_bp)
 
     #Register Sale API routes for sale headers and sale items
 

@@ -1,13 +1,23 @@
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { useState } from 'react';
+//PRODUCT IMPORTS
 import ProductScreen from './ProductScreen';
 import AddProductScreen from './AddProductScreen';
 import EditProductScreen from './EditProductScreen';
 import {Product} from '../types/product';
+//CUSTOMER IMPORTS
 import CustomerManagementScreen from './CustomerManagementScreen';
 import AddCustomerScreen from './AddCustomerScreen';
 import EditCustomerScreen from './EditCustomerScreen';
 import {Customer} from '../types/customer';
+
+//SUPPLIER IMPORTS
+import SupplierManagementScreen from './SupplierManagementScreen';
+import AddSupplierScreen from './AddSupplierScreen';
+import EditSupplierScreen from './EditSupplierScreen';
+import {Supplier} from '../types/supplier';
+
+//SALE IMPORTS
 import SalesScreen from './SalesScreen';
 import PurchaseScreen from './PurchaseScreen';
 
@@ -39,6 +49,11 @@ export default function SystemAdminScreen({ onGoHome }: SystemAdminScreenProps) 
     const [showCustomers, setShowCustomers] = useState(false);
     const [showAddCustomer, setShowAddCustomer] = useState(false);
     const [selectedCustomer, setSelectedCustomer]=useState<Customer | null>(null);
+
+    // Supplier CRUD State variables
+    const [showSuppliers, setShowSuppliers] = useState(false);
+    const [showAddSupplier, setShowAddSupplier] = useState(false);
+    const [selectedSupplier, setSelectedSupplier]=useState<Supplier | null>(null);
 
      // Sales CRUD State Variables
     const [showSales, setShowSales] = useState(false);
@@ -122,6 +137,41 @@ export default function SystemAdminScreen({ onGoHome }: SystemAdminScreenProps) 
             <EditCustomerScreen
                 customer={selectedCustomer}
                 onGoBack={() => setSelectedCustomer(null)}
+            />
+        );
+    }
+
+     // Supplier Management Navigation
+    if (showSuppliers) {
+        return (
+            <SupplierManagementScreen
+                onGoBack={() => setShowSuppliers(false)}
+                editMode={editMode}
+                deleteMode={deleteMode}
+                onEditSupplier={(supplier) => {
+                    setSelectedSupplier(supplier);
+                    setShowSuppliers(false);
+                }}
+            />
+        );
+    }
+
+    //Add Supplier Navigation
+    if(showAddSupplier)
+        {
+            return (
+                <AddSupplierScreen
+                    onGoBack={()=>setShowAddSupplier(false)}
+                />
+            )
+        }
+
+    // Edit Supplier Navigation
+    if (selectedSupplier) {
+        return (
+            <EditSupplierScreen
+                supplier={selectedSupplier}
+                onGoBack={() => setSelectedSupplier(null)}
             />
         );
     }
@@ -270,21 +320,29 @@ export default function SystemAdminScreen({ onGoHome }: SystemAdminScreenProps) 
 
                 {activeSection === 'suppliers' && (
                     <>
-                        {renderButton('View Suppliers', () =>
-                            showComingSoon('View Suppliers')
-                        )}
+                        {renderButton('View Suppliers', () =>{
+                            setEditMode(false);
+                            setDeleteMode(false);
+                            setShowSuppliers(true);
+                        })}
 
-                        {renderButton('Add Supplier', () =>
-                            showComingSoon('Add Supplier')
-                        )}
+                        {renderButton('Register Supplier', () => {
+                            setEditMode(true);
+                            setDeleteMode(false);
+                            setShowAddSupplier(true)
+                        })}
 
-                        {renderButton('Update Supplier', () =>
-                            showComingSoon('Update Supplier')
-                        )}
+                        {renderButton('Update Supplier', () => {
+                            setEditMode(true);
+                            setDeleteMode(false);
+                            setShowSuppliers(true);
+                        })}
 
-                        {renderButton('Delete Supplier', () =>
-                            showComingSoon('Delete Supplier')
-                        )}
+                        {renderButton('Delete Supplier', () => {
+                            setEditMode(false);
+                            setDeleteMode(true);
+                            setShowSuppliers(true);
+                        })}
                     </>
                 )}
 

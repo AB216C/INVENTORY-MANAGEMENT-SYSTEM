@@ -88,10 +88,6 @@ export default function CustomerScreen({onGoHome}:CustomerScreenProps)
             
                 <Text>Back to IMS Dashboard</Text>
             </Pressable>
-
-
-            <Text>Inventory Products</Text>
-
             <Pressable  
                 style={styles.button}
                 onPress={()=>setShowProducts(true)}

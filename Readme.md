@@ -28,3 +28,7 @@ RUN FRONTEND_MOBILE
 
 cd frontend_mobile
 npx expo start --web
+
+COMMAND-SHIFT-L= ALLOW MULITI_SELECTION & EDITS
+
+
