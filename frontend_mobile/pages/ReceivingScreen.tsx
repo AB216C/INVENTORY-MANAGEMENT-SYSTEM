@@ -7,20 +7,16 @@ import EditProductScreen from './EditProductScreen';
 import {Product} from '../types/product';
 
 
-interface InventoryScreenProps{
+interface ReceivingScreenProps{
     onGoHome:() => void;
 }
 
-
-export default function InventoryScreen({onGoHome}:InventoryScreenProps)
+export default function ReceivingScreen({onGoHome}:ReceivingScreenProps)
 {
-
     const [showProducts, setShowProducts] = useState(false);
     const [showAddProduct, setShowAddProduct] = useState(false);
     const [selectedProduct, setSelectedProduct] = useState<Product |null>(null);
     const [editMode, setEditMode] = useState(false);
-
-
 
     if(selectedProduct){
         return (
@@ -38,6 +34,7 @@ export default function InventoryScreen({onGoHome}:InventoryScreenProps)
                     setEditMode(false);
 
                 }}
+                viewMode='Receiving'
                 editMode={editMode}
                 onEditProduct={(product) => {
                     setSelectedProduct(product);

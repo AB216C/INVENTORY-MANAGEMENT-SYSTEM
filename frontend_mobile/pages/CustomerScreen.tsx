@@ -33,6 +33,7 @@ export default function CustomerScreen({onGoHome}:CustomerScreenProps)
             return (
                 <ProductScreen
                     onGoBack={()=>setShowProducts(false)}
+                    viewMode="Customer"
                     onBuyProduct={(product)=>{
                         setSelectedProduct(product);
                         setShowProducts(false);

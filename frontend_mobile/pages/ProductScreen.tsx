@@ -10,6 +10,7 @@ interface ProductsScreenProps{
     onBuyProduct?:(product:Product)=>void;
     editMode?:boolean;
     deleteMode?:boolean;
+    viewMode?:'SystemAdmin'| 'Customer'| 'Supplier'| 'Inventory'| 'Receiving';
 }
 
 export default function ProductsScreen({
@@ -17,8 +18,11 @@ export default function ProductsScreen({
     onEditProduct,
     onBuyProduct,
     editMode=false,
-    deleteMode=false
+    deleteMode=false,
+    viewMode = 'SystemAdmin'
 }:ProductsScreenProps)
+
+
 {
     const [products, setProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
@@ -108,7 +112,9 @@ export default function ProductsScreen({
 
                 <Text>SKU: {item.sku}</Text>
 
-                <Text>Price: ${item.prod_price}</Text>
+                {viewMode !== 'Supplier'&& (
+                        <Text>Price: ${item.prod_price}</Text>
+                )}
 
                 {/* Allow users to expand or collapse product information. */}
                 <Pressable onPress={() => setSelectedProduct(
@@ -124,17 +130,25 @@ export default function ProductsScreen({
                 </Pressable>
 
                 {/* Allow customers and administrators to purchase products directly. */}
-                <Pressable
-                    onPress={() => onBuyProduct?.(item)}
-                >
-                    <Text style={styles.buyButton}>Buy Product</Text>
-                </Pressable>
 
-                {
-                    selectedProduct === item.product_id && (
+                {viewMode !== 'Supplier'&& onBuyProduct && (
+
+                    <Pressable
+                        onPress={() => onBuyProduct?.(item)}
+                    >
+                        <Text style={styles.buyButton}>Buy Product</Text>
+                    </Pressable>
+
+                )}
+
+                {selectedProduct === item.product_id && (
                         <View>
                             <Text>Description: {item.description||'No description available'}</Text>
-                            <Text>Reorder Level: {item.reorder_level}</Text>
+                            {(viewMode === 'SystemAdmin' || 
+                            viewMode === 'Inventory'  ||
+                            viewMode === 'Receiving')&& (
+                                <Text>Reorder Level: {item.reorder_level}</Text>
+                            )}
                         </View>
                     )
                 }
@@ -145,16 +159,17 @@ export default function ProductsScreen({
                         </Pressable>
                 )}
 
-                {deleteMode&&(
+
+                {deleteMode && 
+                (viewMode ==='SystemAdmin' || viewMode === 'Inventory') && (
                 <Pressable 
                     onPress={()=>handleDeleteProduct(item.product_id)}
                 >
-                <Text style={styles.deleteButton}>Delete Product</Text>
+                    <Text style={styles.deleteButton}>Delete Product</Text>
                 </Pressable>
                 )}
             
             </View>
-        
             )}
             
             />

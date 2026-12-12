@@ -11,7 +11,7 @@ import {Customer} from '../types/customer';
 import SalesScreen from './SalesScreen';
 import PurchaseScreen from './PurchaseScreen';
 
-interface InventoryScreenProps {
+interface SystemAdminScreenProps {
     onGoHome: () => void;
 }
 
@@ -24,7 +24,7 @@ type AdminSection =
     | 'sales'
     | 'viewProducts';
 
-export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
+export default function SystemAdminScreen({ onGoHome }: SystemAdminScreenProps) {
 
     const [activeSection, setActiveSection] = useState<AdminSection>('home');
     const [message, setMessage] = useState('');
@@ -66,6 +66,7 @@ export default function InventoryScreen({ onGoHome }: InventoryScreenProps) {
                     setEditMode(false);
                     setDeleteMode(false);
                 }}
+                viewMode="SystemAdmin"
                 editMode={editMode}
                 deleteMode={deleteMode}
                 onEditProduct={(product) => {

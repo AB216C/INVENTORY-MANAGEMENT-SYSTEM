@@ -11,12 +11,12 @@ import {useState} from 'react';
 import ProductScreen from './ProductScreen';
 
 // Define the navigation callback required by this screen.
-interface InventoryScreenProps{
+interface SupplierScreenProps{
     onGoHome:() => void;
 }
 
 
-export default function InventoryScreen({onGoHome}:InventoryScreenProps)
+export default function SupplierScreen({onGoHome}:SupplierScreenProps)
 {
     // Navigation State
     // Track whether the product management screen should be displayed.
@@ -29,6 +29,7 @@ export default function InventoryScreen({onGoHome}:InventoryScreenProps)
             return (
                 <ProductScreen
                     onGoBack={()=>setShowProducts(false)}
+                    viewMode="Supplier"
                 
                 />
             );

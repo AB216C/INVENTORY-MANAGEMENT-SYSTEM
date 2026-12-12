@@ -1,6 +1,6 @@
-**** TO START BACKEND ***********
+**** BASIC NOTES ***********
 
-TEST BACKEND ROUTES
+TEST BACKEND ENDPOINTS
 
 http://127.0.0.1:5001/api/
 

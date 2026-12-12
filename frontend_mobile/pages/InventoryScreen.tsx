@@ -38,6 +38,7 @@ export default function InventoryScreen({onGoHome}:InventoryScreenProps)
                     setEditMode(false);
                     setDeleteMode(false);
                 }}
+                viewMode="Inventory"
                 editMode={editMode}
                 deleteMode={deleteMode}
                 onEditProduct={(product) => {
