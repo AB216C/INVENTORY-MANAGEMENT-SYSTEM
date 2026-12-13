@@ -16,7 +16,6 @@ interface CustomerScreenProps{
 
 export default function CustomerScreen({onGoHome}:CustomerScreenProps)
 {
-
         const [showProducts, setShowProducts] = useState(false);
         const [showAddCustomer, setShowAddCustomer]=useState(false);
         const [showCustomerInfo, setShowCustomerInfo]=useState(false);

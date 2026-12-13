@@ -7,9 +7,6 @@ import SupplierInfoScreen from './SupplierInfoScreen';
 import {Product} from '../types/product';
 import PurchaseScreen from './PurchaseScreen';
 
-
-//Supplier
-
 interface SupplierScreenProps{
     onGoHome:() => void;
 }
@@ -26,7 +23,6 @@ export default function SupplierScreen({onGoHome}:SupplierScreenProps)
 
         const [showPurchase, setShowPurchase] = useState(false);
         const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-
 
         //Product Information Navigation
         if(showProducts){

@@ -1,28 +1,37 @@
+/* EDIT PRODUCT SCREEN:
+    Allows the System Administrator or authorized Inventory Staff 
+    to modify existing customer information in the Inventory Management System
+*/
 import {useState} from 'react';
 import {View, Text, TextInput, Pressable, StyleSheet} from 'react-native';
 import {Customer} from '../types/customer';
 import {updateCustomer} from '../services/customerService';
 
+/*Define the customer data and navigation callback received fromt the parent screen*/
 interface EditCustomerScreenProps {
     customer: Customer;
     onGoBack: () => void;
 }
 
+/*Handle Customer editing and submission of updated information to the backend*/
 export default function EditCustomerScreen({
     customer,
     onGoBack
 }: EditCustomerScreenProps) {
 
-    // Customer Information State Variables
+    /*Form State: Initializes the form fields with existing
+    customer information so the user can modify the values*/    
     const [custName, setCustName] = useState(customer.cust_name);
     const [phone, setPhone] = useState(customer.phone || '');
     const [email, setEmail] = useState(customer.email);
     const [address, setAddress] = useState(customer.address);
 
+    //Stores the feedback messages after an update attempt
     const [successMessage, setSuccessMessage] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
 
-    // Update Customer Information
+    /*UPDATE CUSTOMER: Collects the modified form values and sends them 
+        to the backend using the customer's xisting ID*/    
     async function handleUpdateCustomer() {
         setSuccessMessage('');
         setErrorMessage('');
@@ -37,7 +46,8 @@ export default function EditCustomerScreen({
 
             await updateCustomer(customer.customer_id, updatedCustomer);
 
-            setSuccessMessage('Customer information updated successfully');
+            //Display confirmation using updated customer name
+            setSuccessMessage(`${customer.cust_name} information updated successfully`);
 
         } catch (error) {
             console.error('Customer update error:', error);
@@ -48,7 +58,6 @@ export default function EditCustomerScreen({
     return (
         <View style={styles.container}>
             <Text style={styles.title}>Edit Customer Information</Text>
-
             {successMessage !== '' && (
                 <Text style={styles.successMessage}>
                     {successMessage}

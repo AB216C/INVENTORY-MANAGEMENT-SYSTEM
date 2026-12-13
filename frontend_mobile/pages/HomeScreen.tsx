@@ -1,5 +1,14 @@
+/*
+HOME SCREEN:
+    - Serves as the main dashboard of the Inventory Management System(IMS)
+    _ Allow users to navigate differnt departments 
+*/
 import {View, Text, Pressable, StyleSheet} from 'react-native';
 
+/*
+    - Defines the navigation functinos provided by the parent component
+    - Each function opens a specific department screen
+*/
 interface HomeScreenProps {
     onOpenInventory:() => void;
     onOpenSupplier:() => void;
@@ -8,6 +17,7 @@ interface HomeScreenProps {
     onOpenSystemAdmin:() => void;
 }
 
+/*Displays the IMS dashboard and provides navigation to each deparemtnt*/
 export default function HomeScreen({
     onOpenInventory,
     onOpenSupplier,
@@ -17,29 +27,30 @@ export default function HomeScreen({
     
     }:HomeScreenProps){
     return (
-
         <View style={styles.container}>
+            {/*Application name and daashboard heading*/}
             <Text style={styles.title}>IMS</Text>
             <Text style={styles.subtitle}>
                 Inventory Management System
             </Text>
-
+            {/*Opens the Customer Management Department*/}
             <Pressable style={styles.button} onPress={onOpenCustomer}>
                 <Text style={styles.buttonText}>Customers</Text>
             </Pressable>
 
+            {/*Opens the Supplier Management Department*/}
             <Pressable style={styles.button} onPress={onOpenSupplier}>
                 <Text style={styles.buttonText}>Suppliers</Text>
             </Pressable>
-
+            {/*Opens the Receiving Management Department*/}
             <Pressable style={styles.button} onPress={onOpenReceiving}>
                 <Text style={styles.buttonText}>Receiving</Text>
             </Pressable>
-
+            {/*Opens the Inventory Management Department*/}
             <Pressable style={styles.button} onPress={onOpenInventory}>
                 <Text style={styles.buttonText}>Inventory</Text>
             </Pressable> 
-
+            {/*Opens the System Administration Department*/}
             <Pressable style={styles.button} onPress={onOpenSystemAdmin}>
                 <Text style={styles.buttonText}>SystemAdministrator</Text>
             </Pressable>                                     

@@ -21,22 +21,24 @@ import {Supplier} from '../types/supplier';
 import SalesScreen from './SalesScreen';
 import PurchaseScreen from './PurchaseScreen';
 
+
 interface SystemAdminScreenProps {
     onGoHome: () => void;
 }
 
-type AdminSection =
+type SystemAdminSection =
     | 'home'
     | 'products'
     | 'customers'
     | 'suppliers'
     | 'inventory'
     | 'sales'
+    | 'receivings'
     | 'viewProducts';
 
 export default function SystemAdminScreen({ onGoHome }: SystemAdminScreenProps) {
 
-    const [activeSection, setActiveSection] = useState<AdminSection>('home');
+    const [activeSection, setActiveSection] = useState<SystemAdminSection>('home');
     const [message, setMessage] = useState('');
 
     // Product CRUD State Variables
@@ -57,6 +59,8 @@ export default function SystemAdminScreen({ onGoHome }: SystemAdminScreenProps) 
 
      // Sales CRUD State Variables
     const [showSales, setShowSales] = useState(false);
+
+    // Receivings CRUD State Variables
 
     //Purchase State Variables
     const [showPurchase, setShowPurchase] = useState(false);
@@ -239,7 +243,8 @@ export default function SystemAdminScreen({ onGoHome }: SystemAdminScreenProps) 
             customers: 'Manage Customers',
             suppliers: 'Manage Suppliers',
             inventory: 'Manage Inventory',
-            sales: 'Manage Sales'
+            sales: 'Manage Sales',
+            receivings: 'Manage Receivings'
         };
 
         return (
@@ -372,6 +377,15 @@ export default function SystemAdminScreen({ onGoHome }: SystemAdminScreenProps) 
                     </>
                 )}
 
+                {/*Receiving Management Options*/}
+
+                {activeSection === 'receivings' && (
+                    <>
+                    </>
+                )}
+
+
+
                 {/* Inline feedback message */}
                 {message !== '' && (
                     <View style={styles.messageContainer}>
@@ -426,6 +440,11 @@ export default function SystemAdminScreen({ onGoHome }: SystemAdminScreenProps) 
             {renderButton('Manage Sales', ()=>
 
                 setActiveSection('sales')
+            )}
+            {/*Navigate to Receiving Management*/}
+            {renderButton('Manage Receivings', ()=>
+
+                setActiveSection('receivings')
             )}
         </View>
     );

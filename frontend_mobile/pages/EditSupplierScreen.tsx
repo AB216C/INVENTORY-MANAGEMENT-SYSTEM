@@ -1,28 +1,37 @@
+/* EDIT PRODUCT SCREEN:
+    Allows the System Administrator or authorized Inventory Staff 
+    to modify existing supplier information in the Inventory Management System
+*/
 import {useState} from 'react';
 import {View, Text, TextInput, Pressable, StyleSheet} from 'react-native';
 import {Supplier} from '../types/supplier';
 import {updateSupplier} from '../services/supplierService';
 
+/*Define the supplier data and navigation callback received fromt the parent screen*/
 interface EditSupplierScreenProps {
     supplier: Supplier;
     onGoBack: () => void;
 }
 
+/*Handle Supplier editing and submission of updated information to the backend*/
 export default function EditSupplierScreen({
     supplier,
     onGoBack
 }: EditSupplierScreenProps) {
 
-    // Supplier Information State Variables
+    /*Form State: Initializes the form fields with existing
+    supplier information so the user can modify the values*/
     const [suppName, setSuppName] = useState(supplier.supp_name);
     const [phone, setPhone] = useState(supplier.phone || '');
     const [email, setEmail] = useState(supplier.email);
     const [address, setAddress] = useState(supplier.address);
 
+    //Stores the feedback messages after an update attempt
     const [successMessage, setSuccessMessage] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
 
-    // Update Supplier Information
+    /*UPDATE SUPPLIER: Collects the modified form values and sends them 
+        to the backend using the supplier's xisting ID*/    
     async function handleUpdateSupplier() {
         setSuccessMessage('');
         setErrorMessage('');
@@ -37,7 +46,8 @@ export default function EditSupplierScreen({
 
             await updateSupplier(supplier.supplier_id, updatedSupplier);
 
-            setSuccessMessage('Supplier information updated successfully');
+            //Display confirmation using updated supplier name
+            setSuccessMessage(`${supplier.supp_name} information has been updated successfully`);
 
         } catch (error) {
             console.error('Supplier update error:', error);

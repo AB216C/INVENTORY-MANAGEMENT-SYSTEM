@@ -1,5 +1,5 @@
 /**
- * supplier Information Screen:
+ * Supplier Information Screen:
  * Allows suppliers to retrieve their registered information
  * using their email address and navigate to the supplier
  * information editing screen.
@@ -22,7 +22,7 @@ export default function SupplierInfoScreen({
     onGoBack
 }: SupplierInfoScreenProps) {
 
-    // supplier Information State Variables
+    // Supplier Information State Variables
     //Store the search mail, retrieved supplier, feedback messages, and current editing mode
     const [email, setEmail] = useState('');
     const [supplier, setsupplier] = useState<Supplier | null>(null);
@@ -42,9 +42,9 @@ export default function SupplierInfoScreen({
         )
     }
 
-    // Search Supplier Using Email
+    //Search Supplier Using Email
     //Retrieve the supplier records and locate the supplier 
-    // using the email address entered in the search field
+    //using the email address entered in the search field
     async function handleSearchsupplier() {
         setSuccessMessage('');
         setErrorMessage('');
@@ -113,7 +113,7 @@ export default function SupplierInfoScreen({
             {/* Display supplier Information */}
             {supplier && (
                 <View style={styles.supplierInfo}>
-                    <Text>supplier Name: {supplier.supp_name}</Text>
+                    <Text>Supplier Name: {supplier.supp_name}</Text>
                     <Text>Phone Number: {supplier.phone || 'Not provided'}</Text>
                     <Text>Email: {supplier.email}</Text>
                     <Text>Address: {supplier.address}</Text>
