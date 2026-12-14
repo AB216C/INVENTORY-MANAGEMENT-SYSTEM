@@ -14,14 +14,21 @@ from flask_cors import CORS
 #import the shared SQLAlchemy database instance
 from app.extensions import db
 
+#Import Product, Customer, and Supplier modles so SQLAlchemy registers them with the database metadata
+from app.models.product import Product
+from app.models.customer import Customer
+from app.models.supplier import Supplier
+
 #Import sales modles so SQLAlchemy registers them with the database metadata
 from app.models.sale_header import SaleHeader
 from app.models.sale_item import SaleItem
-from app.models.supplier import Supplier
+
+#Import Receiving modles so SQLAlchemy registers them with the database metadata
+from app.models.receiving_header import ReceivingHeader
+from app.models.receiving_item import ReceivingItem
 
 #Load environment variables from the .env file
 load_dotenv()
-
 
 def create_app():
 
@@ -36,7 +43,6 @@ def create_app():
                             "http://localhost:8084"]}
     })
 
-
     #Configure the database connection using the environment vaarialble
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
@@ -50,14 +56,13 @@ def create_app():
     from app.routes.product_routes import product_bp
     app.register_blueprint(product_bp)
 
-
     #Register customer api routes
     
     from app.routes.customer_routes import customer_bp
 
     app.register_blueprint(customer_bp)
 
-        #Register customer api routes
+    #Register supplier api routes
     
     from app.routes.supplier_routes import supplier_bp
 
@@ -67,6 +72,11 @@ def create_app():
 
     from app.routes.sale_routes import sale_bp
     app.register_blueprint(sale_bp)
+
+    #Register receiving API routes for Receiving headers and Receiving items
+
+    from app.routes.receiving_routes import receiving_bp
+    app.register_blueprint(receiving_bp)
 
 
     #Return Full configured Flask Application
