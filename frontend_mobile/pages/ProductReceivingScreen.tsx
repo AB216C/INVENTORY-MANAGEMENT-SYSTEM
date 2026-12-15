@@ -1,5 +1,5 @@
 /*
- * Product Receiving Screen:
+PRODUCT RECEIVING SCREEN
  * Allows administrators and receiving staff to record products
  * received from suppliers and update receiving transactions
  */
