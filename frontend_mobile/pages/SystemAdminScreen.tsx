@@ -21,7 +21,9 @@ import {Supplier} from '../types/supplier';
 import SalesScreen from './SalesScreen';
 import PurchaseScreen from './PurchaseScreen';
 
-
+//RECEIVING IMPORTS
+import ProductReceivingScreen from './ProductReceivingScreen';
+import ReceivedGoodsScreen from './ReceivedGoodsScreen';
 interface SystemAdminScreenProps {
     onGoHome: () => void;
 }
@@ -60,11 +62,15 @@ export default function SystemAdminScreen({ onGoHome }: SystemAdminScreenProps) 
      // Sales CRUD State Variables
     const [showSales, setShowSales] = useState(false);
 
-    // Receivings CRUD State Variables
-
     //Purchase State Variables
     const [showPurchase, setShowPurchase] = useState(false);
     const [purchaseProduct, setPurchaseProduct] = useState<Product | null>(null);
+
+    //Receiving State variables
+    const [showProductReceiving, setShowProductReceiving] = useState(false);
+    const [showReceivedGoods, setShowReceivedGoods] = useState(false);
+
+
 
     // Edit Product Navigation
     if (selectedProduct) {
@@ -203,6 +209,28 @@ export default function SystemAdminScreen({ onGoHome }: SystemAdminScreenProps) 
                     }}
                 />
             )
+        }
+
+        //Receiving Management Navigation
+        if(showProductReceiving&&selectedProduct){
+            return(
+                <ProductReceivingScreen
+                    product={selectedProduct}
+                    onGoBack={()=>setShowProductReceiving(false)}
+                />
+            );
+        }
+
+        //ReceivedGoods Management Navigation
+        if(showReceivedGoods){
+            return(
+                <ReceivedGoodsScreen
+                    onGoBack={()=>{
+                        setShowReceivedGoods(false);
+                    }}
+
+                />
+            );
         }
 
     const showComingSoon = (feature: string) => {
@@ -381,6 +409,9 @@ export default function SystemAdminScreen({ onGoHome }: SystemAdminScreenProps) 
 
                 {activeSection === 'receivings' && (
                     <>
+                        {renderButton('View Products Received', ()=>{
+                            setShowReceivedGoods(true);
+                        })}
                     </>
                 )}
 

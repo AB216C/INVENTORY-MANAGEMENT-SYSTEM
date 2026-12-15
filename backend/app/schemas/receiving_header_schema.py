@@ -16,7 +16,7 @@ class ReceivingHeaderSchema(Schema):
     supplier_id = fields.UUID(required=True)
 
     #Transaction date: Validates and stores the date of the Receiving
-    sold_date = fields.Date(required=True)
+    receiving_date = fields.Date(required=True)
 
 
 #Schema Instances for Individual and Multiple Transactions

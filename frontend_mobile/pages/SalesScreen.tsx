@@ -19,7 +19,7 @@ interface SalesScreenProps {
 export default function SalesScreen({ onGoBack }: SalesScreenProps) {
 
     // Manage sales records, selected sale items, loading status, and error messages.
-    const [sales, setSales] = useState<SaleHeader[]>([]);
+    const [saleHeader, setSaleHeader] = useState<SaleHeader[]>([]);
     const [saleItems, setSaleItems] = useState<SaleItem[]>([]);
     const [selectedSale, setSelectedSale] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
@@ -30,7 +30,7 @@ export default function SalesScreen({ onGoBack }: SalesScreenProps) {
         async function loadSales() {
             try {
                 const data = await getSales();
-                setSales(data);
+                setSaleHeader(data);
             } catch (error) {
                 console.error('Retrieve sales error:', error);
                 setError('Unable to retrieve sales transactions.');
@@ -114,10 +114,10 @@ export default function SalesScreen({ onGoBack }: SalesScreenProps) {
             ) : (
 
                 // Display all available sales transactions.
-                sales.length === 0 ? (
+                saleHeader.length === 0 ? (
                     <Text>No sales transactions found.</Text>
                 ) : (
-                    sales.map((sale) => (
+                    saleHeader.map((sale) => (
                         <View key={sale.sale_id} style={styles.card}>
 
                             <Text>Sale ID: {sale.sale_id}</Text>
